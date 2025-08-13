@@ -1,12 +1,15 @@
 from models.product import Product
 from models.cart import Cart
+from models.store import Store
 
 #Product Data Storage
-products = [
-    Product(1, "Jersy", 480, "Stay Warm For Winter with this Mink texture Jersey"),
-    Product(2, "Denim Jeans", 699, "100% Denim - Durable quality"),
-    Product(3, "T-Shirt", 299, "100% Cotton - High quality and Durability you can trust!")
-]
+
+store = Store()
+
+store.add_product(Product(1, "Jersy", 480, "Stay Warm For Winter with this Mink texture Jersey"))
+store.add_product(Product(2, "Denim Jeans", 699, "100% Denim - Durable quality"))
+store.add_product(Product(3, "T-Shirt", 299, "100% Cotton - High quality and Durability you can trust!"))
+
 
 #instantiate a cart object
 cart = Cart()
@@ -14,8 +17,8 @@ cart = Cart()
 
 def list_products():
     print("\nAvailable Products:")
-    for product in products:
-        print(f"{product.id}.{product.name} - ${product.price}:.2")
+    for p in store.list_products:
+        print(p)
 
 
 def show_cart():
@@ -24,8 +27,8 @@ def show_cart():
         print("Your Cart is Empty")
     else:
         for item in cart.items:
-            print(f"{item.product.id}.{item.product.name} x {item.quantity} = R{item.product.price * item.quantity:.2}")
-        print(f"Total:  R{cart.total():.2f}")
+            print(f"{item.product.id}.{item.product.name} x {item.quantity} = R{item.product.price * item.quantity}")
+        print(f"Total:  R{cart.total()}")
 
 
 def main_menu():
@@ -62,20 +65,16 @@ def main_menu():
             try:
                 product_id = int(input("Enter Product ID to Add: "))
                 quantity = int(input("Enter quantity: "))
-                name = int(input("Enter Product Name: "))
+                
 
                 #look for product id
-
-                product = next((p for p in products if p.id == product_id), None)
+                product = store.get_product_by_id(product_id)
 
                 if product:
                     cart.add_product(product, quantity)
                     print(f"{product.name} ✅Added to Cart")
                 else:
                     print("❌ Product Not Found")
-
-                    
-
 
             except ValueError:
                 print("⚠ Invalid Input. Please enter a number")
@@ -101,6 +100,7 @@ def main_menu():
         elif choice == "0":
             #Exit the App
             print("Exiting Sellify... \n Goodbye!")
+            break
 
         else:
             print("❌ Invalid Option. Please Choose a Number From the List Provided")
